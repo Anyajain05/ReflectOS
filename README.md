@@ -203,3 +203,7 @@ streamlit run app.py
 <p align="center">
   🧠 ReflectOS — Engineering Better Thinking
 </p>
+
+## Live demo
+
+A browser version of the same deterministic engine (`public/index.html`, a JS port of `ReflectOS/agent/reflection_agent.py`) loads the unchanged reflection tree JSON.
