@@ -23,7 +23,7 @@ function route(n){for(const r of n.rules){const c=r.if;if(c.startsWith('answer:'
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function go(id){let n=nodes[id];while(n.type==='decision'){n=nodes[route(n)]}show(n)}
 function show(n){const t=interp(n.text||'');const total=Object.values(nodes).filter(x=>x.type==='question').length;
- $('#step').textContent=n.type==='end'?'Done':`Question ${Math.min(S.q+(n.type==='question'?1:0),total)}`;$('#bar').style.width=Math.min(100,(S.q/ (total*0.55))*100)+'%';
+ $('#step').textContent=n.type==='end'?'Done':(S.q===0&&n.type!=='question')?'Welcome':`Question ${Math.min(S.q+(n.type==='question'?1:0),total)}`;$('#bar').style.width=Math.min(100,(S.q/ (total*0.55))*100)+'%';
  if(n.type==='question'){$('#view').innerHTML=`<div class="card q"><p>${esc(t)}</p>${n.options.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o.label)}</button>`).join('')}</div>`;
   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=n.options[+b.dataset.i];S.answers[n.id]=o.label;(o.signal||[]).forEach(s=>{const[a,p]=s.split(':');S.sig[a][p]++});S.q++;go(o.target)})}
  else{const end=n.type==='end';const cls=n.type==='summary'?'card s':'card';
